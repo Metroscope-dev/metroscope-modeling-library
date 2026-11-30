@@ -1,0 +1,14 @@
+within MetroscopeModelingLibrary.Sensors.SteelworksGases;
+model PressureSensor
+  package SteelworksGasesMedium = MetroscopeModelingLibrary.Utilities.Media.SteelworksGasesMedium;
+
+  extends Partial.Sensors.PressureSensor(
+    redeclare MetroscopeModelingLibrary.SteelworksGases.Connectors.Inlet C_in,
+    redeclare MetroscopeModelingLibrary.SteelworksGases.Connectors.Outlet C_out,
+    redeclare MetroscopeModelingLibrary.SteelworksGases.BaseClasses.IsoPHFlowModel flow_model,
+    redeclare package Medium = SteelworksGasesMedium) annotation (IconMap(primitivesVisible=true));
+
+  extends MetroscopeModelingLibrary.Utilities.Icons.Sensors.SteelworksGasesSensorIcon;
+  extends MetroscopeModelingLibrary.Utilities.Icons.Sensors.PressureIcon;
+
+end PressureSensor;
