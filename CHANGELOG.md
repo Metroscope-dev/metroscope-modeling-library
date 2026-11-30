@@ -9,8 +9,7 @@ Use [gitmoji](https://gitmoji.dev/) to identify your changes.
 ### ✨ Added <!--Make sure to add a link to the PR and issues related to your change-->
 
 ### 🐛 Fixed <!--Make sure to add a link to the PR and issues related to your change-->
-
-
+    - Add Nm3/hr in flow sensors and fix volumetric flow bug [#633](https://github.com/Metroscope-dev/metroscope-modeling-library/pull/633)⁠
 ### 💥 Changed <!--Make sure to add a link to the PR and issues related to your change-->
 
 ### 🔥 Removed
