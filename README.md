@@ -11,7 +11,7 @@
 ## 🏗️ Usage
 
 - When creating a Digital Twin you should only use official releases of `Metroscope Modeling Library`. Official releases can be downloaded from [here](https://github.com/Metroscope-dev/metroscope-modeling-library/releases).
-- In your model, you should add a line in `annotation`, containing the following : `uses(MetroscopeModelingLibrary(version(="3.0.1"))` in which you replace the version number (`"3.0.1"`) by the one you use. That way you will get a warning if you use your model with a wrong version of the library.
+- In your model, you should add a line in `annotation`, containing the following : `uses(MetroscopeModelingLibrary(version(="4.1.0"))` in which you replace the version number (`"4.1.0"`) by the one you use. That way you will get a warning if you use your model with a wrong version of the library.
 - If you need additionnal features, please ask for them using [issues](https://github.com/Metroscope-dev/metroscope-modeling-library/issues)
 
 ## 📖 Documentation
@@ -27,7 +27,7 @@ You can use comments in the documentation to ask questions about the library. Pl
 - Do not attach sensitive data to the GitHub issue you create
 - Provide following information
   - A clear and concise description of what the bug is
-  - Steps to reproduce the bahavior
+  - Steps to reproduce the behavior
   - A clear and concise description of what you expected to happen.
   - Your configuration (OS, Modelica version, Metroscope Modeling Library version, modeling software & version)
 
