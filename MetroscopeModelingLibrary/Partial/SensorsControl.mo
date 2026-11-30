@@ -126,11 +126,12 @@ package SensorsControl
   end PressureSensor;
 
   partial model FlowSensor
-    extends Sensors.FlowSensor                         annotation(IconMap(primitivesVisible=true));
+    extends Sensors.FlowSensor
+      annotation(IconMap(primitivesVisible=true));
 
 
     // Sensor signal parameters
-    parameter String signal_unit = "kg/s" "Specify the signal unit. This should be the unit of Q_start and of the tag linked to the sensor." annotation(choices(choice="kg/s", choice="m3/s", choice="l/m", choice="t/h", choice="lb/s", choice="Mlb/h", choice="klb/h", choice="lb/h", choice="ft3/h"),
+    parameter String signal_unit = "kg/s" "Specify the signal unit. This should be the unit of Q_start and of the tag linked to the sensor." annotation(choices(choice="kg/s", choice="m3/s", choice="l/m", choice="t/h", choice="lb/s", choice="Mlb/h", choice="klb/h", choice="lb/h", choice="ft3/h", choice="Nm3/hr"),
     Dialog(tab="General", group="Sensor signal parameters"));
 
     Utilities.Interfaces.GenericReal      Q_sensor(start=Q_start) annotation (Placement(transformation(
@@ -141,6 +142,7 @@ package SensorsControl
           rotation=90,
           origin={0,100})));
   equation
+
     if signal_unit == "l/m" then
       Q_sensor = Q_lm;
     elseif signal_unit == "t/h" then
@@ -155,22 +157,20 @@ package SensorsControl
       Q_sensor = Q_lbh;
     elseif signal_unit == "ft3/h" then
       Q_sensor = Q_ft3h;
+    elseif signal_unit == "Nm3/hr" then
+      Q_sensor = Q_Nm3h;
+    elseif signal_unit == "kg/s" then
+      Q_sensor = Q;
+    elseif signal_unit == "m3/s" then
+      Q_sensor = Qv;
     else
+      assert(false,
+        "Flow sensor " + getInstanceName() + " has unsupported signal_unit '"
+        + signal_unit + "'. Using kg/s.", AssertionLevel.warning);
       Q_sensor = Q;
     end if;
 
     connect(Q_sensor, Q_sensor) annotation (Line(points={{0,100},{0,100}}, color={0,0,127}));
-    annotation (Icon(graphics={Text(
-          extent={{-100,-160},{102,-200}},
-          textColor={0,0,0},
-          textString=if display_output then
-                     if display_unit == "m3/s" then DynamicSelect("",String(Qv)+" m3/s")
-                     else if display_unit == "l/m" then DynamicSelect("",String(Q_lm)+" l/m")
-                     else if display_unit == "t/h" then DynamicSelect("",String(Q_th)+" t/h")
-                     else if display_unit == "lb/s" then DynamicSelect("",String(Q_lbs)+" lb/s")
-                     else if display_unit == "Mlb/h" then DynamicSelect("",String(Q_Mlbh)+" Mlb/h")
-                     else DynamicSelect("",String(Q)+" kg/s")
-                     else "")}));
   end FlowSensor;
 
   partial model DeltaPressureSensor
