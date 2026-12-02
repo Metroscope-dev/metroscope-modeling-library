@@ -6,6 +6,11 @@ model FlowSensor
     redeclare MetroscopeModelingLibrary.MoistAir.Connectors.Inlet C_in,
     redeclare MetroscopeModelingLibrary.MoistAir.Connectors.Outlet C_out,
     redeclare MetroscopeModelingLibrary.MoistAir.BaseClasses.IsoPHFlowModel flow_model,
+    redeclare MetroscopeModelingLibrary.MoistAir.BaseClasses.IsoPHFlowModel normo_flow_model,
+    redeclare MetroscopeModelingLibrary.MoistAir.BoundaryConditions.Source Normo_Source,
+    redeclare MetroscopeModelingLibrary.MoistAir.BoundaryConditions.Sink fluidSink,
+    redeclare MetroscopeModelingLibrary.Sensors.MoistAir.PressureSensor Normo_pressurSensor,
+    redeclare MetroscopeModelingLibrary.Sensors.MoistAir.TemperatureSensor Normo_temperatureSensor,
     redeclare package Medium = MoistAirMedium) annotation (IconMap(primitivesVisible=true));
 
   extends MetroscopeModelingLibrary.Utilities.Icons.Sensors.MoistAirSensorIcon;
