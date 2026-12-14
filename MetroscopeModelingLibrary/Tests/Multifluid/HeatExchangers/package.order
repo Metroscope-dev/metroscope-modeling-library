@@ -26,3 +26,5 @@ AirCooledCondenser_direct
 OnceThroughEvaporator_reverse
 OnceThroughEvaporator_direct
 OnceThroughEvaporator_faulty
+RadiantEvaporator_direct
+RadiantEvaporator_reverse
