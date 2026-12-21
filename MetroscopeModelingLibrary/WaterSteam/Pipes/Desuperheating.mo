@@ -8,18 +8,19 @@ model Desuperheating
                Nozzle annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
         rotation=180,
-        origin={-50,0})));
+        origin={-40,0})));
   Connectors.Inlet C_in annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
   Connectors.Outlet C_out annotation (Placement(transformation(extent={{90,-10},{110,10}})));
   Connectors.Inlet Water_in annotation (Placement(transformation(extent={{-80,20},{-60,40}}), iconTransformation(extent={{-80,20},{-60,40}})));
-  PressureCut injector annotation (Placement(transformation(
+  BaseClasses.IsoPHFlowModel
+              injector annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={0,50})));
   BaseClasses.IsoPHFlowModel Spray annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
         rotation=180,
-        origin={30,0})));
+        origin={40,0})));
   Utilities.Interfaces.GenericReal T_setpoint annotation (Placement(transformation(
         extent={{-4,-4},{4,4}},
         rotation=90,
@@ -30,7 +31,7 @@ model Desuperheating
   Utilities.Interfaces.GenericReal T_measured annotation (Placement(transformation(
         extent={{-4,-4},{4,4}},
         rotation=90,
-        origin={60,34}), iconTransformation(
+        origin={86,34}), iconTransformation(
         extent={{-4,-4},{4,4}},
         rotation=270,
         origin={60,-34})));
@@ -39,13 +40,13 @@ equation
   Water_Q = injector.Q;
   Water_Q = max(0.01, Gain*(Delta_T));          // Be careful with the units !
 
-  connect(Nozzle.C_in, C_in) annotation (Line(points={{-60,0},{-100,0}}, color={28,108,200}));
+  connect(Nozzle.C_in, C_in) annotation (Line(points={{-50,0},{-100,0}}, color={28,108,200}));
   connect(C_in, C_in) annotation (Line(points={{-100,0},{-100,0}}, color={28,108,200}));
   connect(Water_in, injector.C_in) annotation (Line(points={{-70,30},{-70,80},{0,80},{0,60}},
                                                                              color={28,108,200}));
-  connect(Nozzle.C_out, Spray.C_in) annotation (Line(points={{-40,0},{20,0}}, color={28,108,200}));
-  connect(Spray.C_out, C_out) annotation (Line(points={{40,0},{100,0}}, color={28,108,200}));
-  connect(injector.C_out, Spray.C_in) annotation (Line(points={{0,40},{0,0},{20,0}}, color={28,108,200}));
+  connect(Nozzle.C_out, Spray.C_in) annotation (Line(points={{-30,0},{30,0}}, color={28,108,200}));
+  connect(Spray.C_out, C_out) annotation (Line(points={{50,0},{100,0}}, color={28,108,200}));
+  connect(injector.C_out, Spray.C_in) annotation (Line(points={{0,40},{0,0},{30,0}}, color={28,108,200}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                              Rectangle(
           extent={{-100,30},{100,-30}},
