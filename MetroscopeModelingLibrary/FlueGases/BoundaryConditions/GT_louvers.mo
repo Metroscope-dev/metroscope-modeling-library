@@ -45,7 +45,7 @@ model GT_louvers
         extent={{-4,-4},{4,4}},
         rotation=90,
         origin={40,100})));
-  MoistAir.BoundaryConditions.Source source(h_0=50000)
+  MoistAir.BoundaryConditions.Source source(h_0=1e3)
                                             annotation (Placement(transformation(extent={{-90,-20},{-50,20}})));
   MultiFluid.Converters.MoistAir_to_FlueGases moistAir_to_FlueGases annotation (Placement(transformation(extent={{62,-10},{82,10}})));
 equation
