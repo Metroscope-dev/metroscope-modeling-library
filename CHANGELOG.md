@@ -13,6 +13,7 @@ Use [gitmoji](https://gitmoji.dev/) to identify your changes.
 - Changed moist air initialization enthalpy to 1000 j/kg [#639](https://github.com/Metroscope-dev/metroscope-modeling-library/pull/639)
     ⁠
 ### 💥 Changed <!--Make sure to add a link to the PR and issues related to your change-->
+- Removed pressure cut from DSH component [#640](https://github.com/Metroscope-dev/metroscope-modeling-library/pull/640)
 
 ### 🔥 Removed
 

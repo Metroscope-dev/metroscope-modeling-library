@@ -190,7 +190,7 @@ model MetroscopiaCCGT_direct
         rotation=0,
         origin={-230,-100})));
   SensorsControl.WaterSteam.TemperatureSensor T_w_HPSH2_out_sensor(
-      sensor_function="BC", T_start=566.5)
+                            T_start=566.5)
     annotation (Placement(transformation(extent={{-470,90},{-490,110}})));
   SensorsControl.WaterSteam.PressureSensor P_w_HPSH2_out_sensor(
     sensor_function="Calibration",
@@ -211,10 +211,6 @@ model MetroscopiaCCGT_direct
         extent={{-4,-4},{4,4}},
         rotation=270,
         origin={-1010,20}),iconTransformation(extent={{-800,-194},{-760,-154}})));
-  Utilities.Interfaces.RealInput T_w_HPSH2_out annotation (Placement(transformation(
-        extent={{-4,-4},{4,4}},
-        rotation=270,
-        origin={-480,120}), iconTransformation(extent={{-696,-10},{-656,30}})));
   Utilities.Interfaces.Observable P_w_HPSH2_out
                                                annotation (Placement(transformation(
         extent={{-4,-4},{4,4}},
@@ -589,6 +585,11 @@ model MetroscopiaCCGT_direct
         extent={{-4,-4},{4,4}},
         rotation=270,
         origin={-96,102}), iconTransformation(extent={{-178,-276},{-138,-236}})));
+  WaterSteam.Pipes.Desuperheating desuperheating annotation (Placement(transformation(extent={{-420,-110},{-440,-130}})));
+  Utilities.Interfaces.RealExpression DSH_setpoint(y=566.5) annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={-460,-140})));
 equation
 
   /* Hypotheses */
@@ -639,10 +640,6 @@ equation
       points={{-160,-140},{80,-140},{80,-160}},
       color={28,108,200},
       thickness=0.5));
-  connect(deSH_controlValve.C_out, HPSH2.C_cold_in) annotation (Line(
-      points={{-240,-140},{-420,-140},{-420,-120},{-460,-120},{-460,-50}},
-      color={28,108,200},
-      thickness=0.5));
   connect(EVAP.C_hot_in, RHT.C_hot_out) annotation (Line(
       points={{-240,0},{-280,0}},
       color={95,95,95},
@@ -662,11 +659,6 @@ equation
       thickness=1));
   connect(T_w_HPSH1_out_sensor.C_out, P_w_HPSH1_out_sensor.C_in) annotation (Line(
       points={{-400,-80},{-400,-90}},
-      color={28,108,200},
-      pattern=LinePattern.Dash,
-      thickness=1));
-  connect(P_w_HPSH1_out_sensor.C_out, HPSH2.C_cold_in) annotation (Line(
-      points={{-400,-110},{-400,-120},{-460,-120},{-460,-50}},
       color={28,108,200},
       pattern=LinePattern.Dash,
       thickness=1));
@@ -872,7 +864,6 @@ equation
   connect(turbine_P_out_sensor.P_sensor, turbine_P_out) annotation (Line(points={{-510,10},{-510,20}}, color={0,0,127}));
   connect(Q_source_air_sensor.Q_sensor, Q_source_air) annotation (Line(points={{-1010,10},{-1010,20}},
                                                                                                      color={0,0,127}));
-  connect(T_w_HPSH2_out_sensor.T_sensor, T_w_HPSH2_out) annotation (Line(points={{-480,110},{-480,120}}, color={0,0,127}));
   connect(P_w_HPSH2_out_sensor.P_sensor, P_w_HPSH2_out) annotation (Line(points={{-510,110},{-510,120}}, color={0,0,127}));
   connect(P_HPST_in_sensor.P_sensor, P_HPST_in) annotation (Line(points={{-490,-190},{-490,-180}}, color={0,0,127}));
   connect(P_w_evap_out_sensor.P_sensor, P_w_evap_out) annotation (Line(points={{-260,130},{-260,140}}, color={0,0,127}));
@@ -1019,7 +1010,7 @@ equation
   connect(HPST.eta_is, HPST_eta_is) annotation (Line(points={{-428,-168},{-428,-160}}, color={0,0,127}));
   connect(condenser.Kth, condenser_Kth) annotation (Line(points={{-72,-280},{-100,-280}}, color={0,0,127}));
   connect(condenser.Qv_cold_in, condenser_Qv_cold) annotation (Line(points={{-72,-290},{-100,-290}}, color={0,0,127}));
-  connect(LPST_admission_valve_Cv, LPST_admission_valve.Cv) annotation (Line(points={{-290,-190},{-288,-189},{-282,-189}}, color={0,0,127}));
+  connect(LPST_admission_valve_Cv, LPST_admission_valve.Cv) annotation (Line(points={{-290,-190},{-288,-188},{-282,-188}}, color={0,0,127}));
   connect(RHT.Kfr_cold, RHT_Kfr_cold) annotation (Line(points={{-322,-40},{-340,-40}}, color={0,0,127}));
   connect(HPSH1.Kfr_cold, HPSH1_Kfr_cold) annotation (Line(points={{-422,-40},{-430,-40},{-430,-62}}, color={0,0,127}));
   connect(HPSH2.Kfr_cold, HPSH2_Kfr_cold) annotation (Line(points={{-482,40},{-500,40}}, color={0,0,127}));
@@ -1029,12 +1020,28 @@ equation
   connect(pump.rh, pump_rh) annotation (Line(points={{42,-396},{42,-412}},           color={0,0,127}));
   connect(EVAP.Kth, evap_Kth) annotation (Line(points={{-242,-40},{-260,-40}}, color={0,0,127}));
   connect(ECO.Kfr_cold, ECO_Kfr_cold) annotation (Line(points={{-82,40},{-100,40}}, color={0,0,127}));
-  connect(HPST_admission_valve.Cv, HPST_admission_valve_Cv) annotation (Line(points={{-524,-189},{-524,-188},{-532,-188}}, color={0,0,127}));
+  connect(HPST_admission_valve.Cv, HPST_admission_valve_Cv) annotation (Line(points={{-524,-188},{-524,-188},{-532,-188}}, color={0,0,127}));
   connect(deSH_controlValve.Cv_max, deSH_controlValve_Cv) annotation (Line(
         points={{-226,-128},{-212,-128},{-212,-122},{-202,-122}}, color={0,0,127}));
   connect(EVAP_controlValve.Cv_max, EVAP_controlValve_Cv_max) annotation (Line(
         points={{-106,93.6},{-102,93.6},{-102,92},{-96,92},{-96,102}}, color={0,
           0,127}));
+  connect(P_w_HPSH1_out_sensor.C_out, desuperheating.C_in) annotation (Line(
+      points={{-400,-110},{-400,-120},{-420,-120}},
+      color={28,108,200},
+      thickness=1,
+      pattern=LinePattern.Dash));
+  connect(desuperheating.C_out, HPSH2.C_cold_in) annotation (Line(
+      points={{-440,-120},{-460,-120},{-460,-50}},
+      color={28,108,200},
+      thickness=1,
+      pattern=LinePattern.Dash));
+  connect(deSH_controlValve.C_out, desuperheating.Water_in) annotation (Line(
+      points={{-240,-140},{-423,-140},{-423,-123}},
+      color={28,108,200},
+      thickness=0.5));
+  connect(T_w_HPSH2_out_sensor.T_sensor, desuperheating.T_measured) annotation (Line(points={{-480,110},{-436,110},{-436,-116.6}}, color={0,0,127}));
+  connect(DSH_setpoint.y, desuperheating.T_setpoint) annotation (Line(points={{-455,-140},{-436,-140},{-436,-123.4}}, color={0,0,127}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-1120,-420},{220,160}})),
                                                               Diagram(
         coordinateSystem(preserveAspectRatio=false, extent={{-1120,-420},{220,160}})));
