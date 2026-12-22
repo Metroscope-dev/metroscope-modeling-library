@@ -5,7 +5,8 @@ model IsoPFlowModel
   extends Partial.BaseClasses.IsoPFlowModel(
     redeclare MetroscopeModelingLibrary.MoistAir.Connectors.Inlet C_in,
     redeclare MetroscopeModelingLibrary.MoistAir.Connectors.Outlet C_out,
-    redeclare package Medium = MoistAirMedium) annotation (IconMap(primitivesVisible=false));
+    redeclare package Medium = MoistAirMedium,
+    h_in_0=1e3, h_out_0=1e3) annotation (IconMap(primitivesVisible=false));
 
   import MetroscopeModelingLibrary.Utilities.Units.Inputs;
   Inputs.InputPower W_input(start=0);
