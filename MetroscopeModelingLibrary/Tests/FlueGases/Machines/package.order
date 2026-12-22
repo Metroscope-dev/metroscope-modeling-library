@@ -4,4 +4,6 @@ GasTurbine_direct
 GasTurbine_reverse
 GasTurbine_faulty
 AirCompressor_reverse
+InletGuideVanes_reverse
 InletGuideVanes_direct
+InletGuideVanes_faulty
