@@ -3,7 +3,9 @@ model InletGuideVanes
 
   import MetroscopeModelingLibrary.Utilities.Units;
 
-  Units.PositiveVolumeFlowRate Qv;
+  // Failure modes
+  parameter Boolean faulty = false;
+  Units.Percentage Qv_decrease "Percentage decrease in volumetric flow rate";
 
   BaseClasses.IsoPHFlowModel isoPHFlowModel annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Connectors.Inlet C_in annotation (Placement(transformation(extent={{-60,-10},{-40,10}}), iconTransformation(extent={{-60,-10},{-40,10}})));
@@ -19,9 +21,28 @@ model InletGuideVanes
         extent={{-4,-4},{4,4}},
         rotation=270,
         origin={0,80})));
+  Utilities.Interfaces.GenericReal Qv(
+    unit="m3/s",
+    min=0,
+    nominal=500,
+    start=500) "Volumetric flow rate before fault reduction" annotation (Placement(transformation(
+        extent={{-4,-4},{4,4}},
+        rotation=180,
+        origin={-42,-60}), iconTransformation(
+        extent={{-4,-4},{4,4}},
+        rotation=180,
+        origin={-42,-60})));
 equation
 
-  Qv = isoPHFlowModel.Qv_in;
+  // Failure modes
+  if not faulty then
+    Qv_decrease = 0;
+  else
+    assert(Qv_decrease >= 0 and Qv_decrease < 100,
+      "Qv_decrease must be in [0, 100) percent. At 100% the nominal flow cannot be inferred.");
+  end if;
+
+  Qv*(1-Qv_decrease/100) = isoPHFlowModel.Qv_in;
 
   connect(isoPHFlowModel.C_in, C_in) annotation (Line(points={{-10,0},{-50,0},{-50,0}}, color={95,95,95}));
   connect(isoPHFlowModel.C_out, C_out) annotation (Line(points={{10,0},{30,0},{30,0},{50,0}}, color={95,95,95}));
