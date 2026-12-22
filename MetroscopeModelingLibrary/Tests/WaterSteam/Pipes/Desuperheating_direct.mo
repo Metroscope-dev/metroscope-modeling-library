@@ -57,7 +57,6 @@ model Desuperheating_direct
     h_0=336000)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0, origin={-280,180})));
   MetroscopeModelingLibrary.SensorsControl.WaterSteam.PressureSensor water_source_pressure_sensor(
-    sensor_function="BC",
     causality="",
     show_causality=true,
     P_start=130,
@@ -67,7 +66,7 @@ model Desuperheating_direct
     Q_0=2,
     h_0=336000)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0, origin={-240,180})));
-  MetroscopeModelingLibrary.Utilities.Interfaces.BoundaryCondition water_source_pressure
+  Utilities.Interfaces.Observable                                  water_source_pressure
     annotation (Placement(transformation(extent={{-4,-4},{4,4}}, rotation=0, origin={-240,210}), iconTransformation(extent={{-140,85},{-100,125}})));
   MetroscopeModelingLibrary.SensorsControl.WaterSteam.TemperatureSensor water_source_temperature_sensor(
     sensor_function="BC",
